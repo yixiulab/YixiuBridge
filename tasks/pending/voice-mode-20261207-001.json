@@ -1,0 +1,8 @@
+{
+  "id": "voice-mode-20261207-001",
+  "prompt": "老师，请帮我审一个 Windows 一键声音模式切换软件的设计，紧扣下面 5 个问题回答，不要泛泛而谈。\n\n背景与接法：\n- 软件控制 Voicemeeter Banana。真麦克风=Strip0，Voicemod 变声麦=Strip1，翻译软件合成的英语经 VB-Cable Line 1 进 Strip2，网页/系统声=Voicemeeter Input 虚拟路 Strip3，对方声音=Voicemeeter AUX 虚拟路 Strip4。\n- 会议软件麦克风=Voicemeeter Out B1，扬声器=Voicemeeter AUX Input。\n- 翻译软件四项设置：麦克风=真麦克风，扬声器=耳机，Messenger输入=Line 1，Messenger输出=Voicemeeter Out B2。它本地识别中文、翻译、微软 TTS 合成英语。\n- 模式矩阵：\n  1) 翻译模式：Strip0/Strip1 静音，Strip2→B1，Strip4→B2 且不进 A1，网页 Strip3→A1+B1（可关 B1）。\n  2) 正常模式：Strip0→B1，Strip2 静音，网页只进 A1，Strip4→A1。\n  3) 共享模式：Strip0→B1，网页 A1+B1，Strip4→A1。\n  4) 共享+翻译模式：Strip0 静音，Strip2→B1，网页 A1+B1，Strip4→B2。\n- 软件拟用 Python tkinter + ctypes 调 VoicemeeterRemote64.dll（Voicemeeter Remote API），首次运行向导扫描设备让用户选真麦克风和耳机，保存配置，打包 exe 分发到不同电脑（笔记本/台式机设备都不同）。\n\n请逐条回答：\n1. 上面模式矩阵有没有漏音、回声、循环的风险？逐模式检查，尤其翻译模式里网页声进 B1、AUX 进 B2 被翻译软件捕获、英语 TTS 经 Line 1 进 Strip2 这三条路，会不会互相串扰或形成反馈环？用户用音箱不用耳机时会怎样？\n2. Voicemeeter Remote API 用 ctypes 调用的坑：设备枚举函数怎么用、SetParameter 设置 Strip/Bus 设备名（Device.wdm）的确切格式是什么、参数生效与 IsParametersDirty 怎么处理、登录（VBVMR_Login）与启动 Voicemeeter 的正确顺序是什么？哪些参数名最容易写错？\n3. 打包分发：Python tkinter + PyInstaller 单 exe 加载外部 VoicemeeterRemote64.dll，杀毒误报、DLL 路径查找、不同电脑设备名变化，有什么更稳的做法？是否建议改 C#？如果改，理由和代价是什么？\n4. 界面简化：4 个模式按钮 + 3 组控制（我的声音开关/音量、网页声音给对方开关/音量、对方声音开关/音量）够不够？有没有必须留的控制被漏掉？比如总音量、耳机监听开关、当前模式状态显示、设备异常提示，哪些是必须的、哪些可以砍？\n5. Windows 默认播放/录音设备、以及每个软件（会议软件、翻译软件）内部的麦克风/扬声器设置，程序自动化能做到哪一步，边界在哪？哪些能程序改、哪些只能引导用户手动改一次？\n\n请给出明确结论和可执行建议，指出设计里最危险的 3 个坑。",
+  "model": "Neon",
+  "thinking": "高",
+  "created_by": "muse",
+  "created_at": "2026-12-07T19:56:47.935361+00:00"
+}
